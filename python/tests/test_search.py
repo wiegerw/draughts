@@ -54,6 +54,23 @@ class Test(unittest.TestCase):
 
     def test_search(self):
         text = '''
+            .   x   x   .   . 
+          .   x   x   .   x   
+            x   x   .   .   . 
+          .   x   .   x   .   
+            .   .   x   .   . 
+          x   .   o   .   .   
+            .   o   .   o   . 
+          o   o   .   o   .   
+            o   .   .   .   . 
+          .   .   o   o   .   W
+         '''
+        max_depth = 4
+        expected_moves = ['28-22']
+        expected_piece_count = 3
+        self.check_position(text, max_depth, expected_moves, expected_piece_count)
+
+        text = '''
            .   .   .   .   . 
          .   .   .   x   .   
            .   .   .   .   . 
